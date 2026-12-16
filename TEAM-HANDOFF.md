@@ -4,28 +4,38 @@ Repository: https://github.com/asadbekqulboyev/emotion-dataset-studio
 
 ## Hozirgi holat
 
-- `main` branch GitHub’ga yuborilgan va hozir UI, label papkalari, `models/README.md` болон Pages workflow’г агуулж байна.
-- `dataset/` дотор `xursand/`, `jahldor/`, `neytral/`, `xafa/` хавтаснууд placeholder-той. Одоогоор бодит dataset зураг байхгүй.
-- `index.html` нь зураг оруулах, дөрвөн label-аас сонгох, сонгосон хавтас руу файлыг хуулах интерфейс. Зураг сонголт зөвхөн тухайн компьютерт ажиллана; браузерийн File System Access API ашиглана.
-- `.github/workflows/pages.yml` нь `main` руу push хийхэд зөвхөн `index.html`-г GitHub Pages-д deploy хийхээр тохируулагдсан. Dataset зураг болон модель файлуудыг сайт руу deploy хийхгүй. Эхний deploy оролдлого Pages repo-д идэвхжээгүйгээс бүтэлгүйтсэн; workflow-д автоматаар enable хийх тохиргоо нэмсэн.
-- Дараагийн push дараа **Actions** дээр workflow амжилттай эсэхийг шалга. Автоматаар идэвхжүүлэхэд эрх хүрэхгүй бол эзэмшигч GitHub **Settings → Pages → Build and deployment → Source: GitHub Actions** гэж гараар сонгоод workflow-ийг дахин ажиллуулна. Тэр хүртэл сайт deploy болсон гэж үзэхгүй.
-- Репозитор одоогоор Public харагдаж байна. Dataset-д хүний нүүр/сэтгэл хөдлөлийн зураг оруулахын өмнө эзэмшигчийн зөвшөөрөл, өгөгдөл хамгаалалт, repository-ийн visibility-г нягтал.
+- `main` branch GitHub’ga yuborilgan. Unda web UI, dataset label papkalari, `models/README.md` va GitHub Pages workflow bor.
+- `dataset/` ichida `xursand/`, `jahldor/`, `neytral/`, `xafa/` papkalari tayyor, hozircha haqiqiy dataset rasmlari yo‘q.
+- `index.html` rasmlarni navbatga qo‘shish, to‘rtta label’dan birini tanlash va rasmni kompyuterdagi tanlangan papkaga nusxalash UI’iga ega. Saqlash uchun Chrome yoki Edge kabi File System Access API qo‘llaydigan brauzer ishlating.
+- `.github/workflows/pages.yml` `main` branch’ga push bo‘lganda faqat `index.html` faylini GitHub Pages’ga deploy qilishga sozlangan. Dataset va model fayllari web-saytga deploy qilinmaydi.
+- **Deploy hozircha muvaffaqiyatli emas.** Actions’dagi ikki urinish Pages hali yoqilmagani va workflow tokeniga yoqish ruxsati berilmagani sababli tugadi. Repository egasi GitHub’da **Settings → Pages → Build and deployment → Source: GitHub Actions** ni tanlab, keyin workflow natijasini tekshirishi kerak.
+- Repository hozir Public. Haqiqiy odamlarning yuz yoki emotsiya suratlarini qo‘shishdan oldin rozilik, ma’lumotlar xavfsizligi va repository ko‘rinishini tekshiring.
 
-## Үүрэг хариуцлага
+## Vazifalar
 
-- **Asadbek:** PM, issue/ажлыг хуваарилах, PR хянах, `main`-д нэгтгэх.
-- **Sardorbek:** dataset цуглуулах, зөвшөөрөл ба лиценз шалгах, дөрвөн label-аар ангилж чанарыг шалгах.
-- **Sanjarbek:** `models/` хэсгийн model сургалт, туршилт ба үр дүнгийн баримтжуулалт.
-- **Ruxshona, Dinara:** UI/UX ба web interface сайжруулалт, гар утас/desktop тест.
+- **Asadbek:** PM — vazifalarni taqsimlash, PR’larni ko‘rib chiqish va `main`’ga birlashtirish.
+- **Sardorbek:** dataset yig‘ish va to‘rtta label bo‘yicha sifat nazorati.
+- **Sanjarbek:** `models/` qismida modelni tayyorlash, sinash va natijalarni hujjatlashtirish.
+- **Ruxshona va Dinara:** UI/UX va web interfeysni yaxshilash, kompyuter hamda telefonda sinash.
 
-## Git workflow
+## Ish tartibi
 
-1. `main`-ийг `git pull`-аар шинэчил.
-2. Ажил тус бүрт `feature/ui-...`, `data/label-check` эсвэл `model/...` шиг branch нээ.
-3. Зөвхөн өөрийн task-ийн өөрчлөлтөө commit хий. Бодит зураг, хувийн мэдээлэл, том model weights-ийг зөвшөөрөлгүйгээр Git-д бүү оруул.
-4. GitHub дээр Pull Request нээгээд юу хийсэн, хэрхэн шалгаснаа бич.
-5. PM review хийсний дараа `main`-д merge хийнэ. Merge бүр Pages deployment workflow-ийг ажиллуулна.
+1. `main` branch’ni yangilang.
+2. Har bir vazifa uchun alohida branch oching, masalan `feature/ui-improvements`, `data/label-check` yoki `model/baseline`.
+3. O‘z vazifangizga tegishli o‘zgarishlarni commit qiling. Ruxsatsiz shaxsiy suratlar yoki katta model fayllarini Git’ga qo‘shmang.
+4. GitHub’da Pull Request ochib, nima o‘zgargani va qanday tekshirilganini yozing.
+5. PM ko‘rib chiqqandan keyin `main`’ga birlashtiriladi. Merge’dan keyin Pages workflow ishga tushadi.
 
-## Хандалтын тухай
+## GitHub access
 
-GitHub-д хавтас тус бүрийн collaborator permission байхгүй. Write эрхтэй хүн бүх repository-г өөрчилж чадна. Гишүүд private repo-д нэмэгдээгүй бол PR илгээхдээ fork ашиглана; Public repo-г хүн бүр үзэж болно, гэхдээ шууд push хийх эрх автоматаар олдохгүй. Repository эзэмшигч GitHub дээр Settings → Collaborators руу орж username-аар invite явуулна.
+GitHub bitta repository ichida papkalar bo‘yicha alohida Write ruxsati bermaydi. Write huquqi olgan kishi butun repository’ni o‘zgartira oladi. Public repository’ni hamma ko‘ra oladi, lekin bu to‘g‘ridan-to‘g‘ri push qilish huquqini bermaydi. Repository egasi **Settings → Collaborators** bo‘limidan GitHub username orqali taklif yuboradi.
+
+## Jamoaga yuboriladigan xabar
+
+Assalomu alaykum! Biz `emotion-dataset-studio` loyihasini jamoa bo‘lib rivojlantiryapmiz: https://github.com/asadbekqulboyev/emotion-dataset-studio
+
+Hozirgi bosqich — xursand, jahldor, neytral va xafa emotsiyalari uchun dataset yig‘ish hamda tasniflash UI’ini yaxshilash. Sardorbek dataset va label sifatiga, Sanjarbek `models/` qismiga, Ruxshona va Dinara UI/UX hamda web interfeysga mas’ul. Asadbek PM sifatida vazifalarni muvofiqlashtiradi va PR’larni ko‘rib chiqadi.
+
+Hozircha UI va papkalar tayyor, ammo haqiqiy dataset yig‘ilmagan va GitHub Pages deploy muvaffaqiyati tasdiqlanmagan. Pages’ni yoqish uchun repository egasi **Settings → Pages → Build and deployment → Source: GitHub Actions** ni tanlashi kerak. Shundan keyin Actions’dagi workflow natijasini tekshiramiz.
+
+Iltimos, o‘z vazifangiz uchun alohida branch oching va `main`’ga to‘g‘ridan-to‘g‘ri push qilmang; Pull Request orqali yuboring. Haqiqiy odamlarning suratlarini qo‘shishdan oldin rozilik va maxfiylikni tekshiring — repository hozircha Public.
