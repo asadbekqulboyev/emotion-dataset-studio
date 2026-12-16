@@ -32,6 +32,8 @@ GitHub bitta repository ichida papkalar bo‘yicha alohida Write ruxsati bermayd
 
 ## Jamoaga yuboriladigan xabar
 
+Ruxshona va Dinara uchun batafsil AI kelishuvi hamda GitHub branch/push/PR yo‘riqnomasi: [UIUX-GUIDE.md](UIUX-GUIDE.md).
+
 Assalomu alaykum! Biz `emotion-dataset-studio` loyihasini jamoa bo‘lib rivojlantiryapmiz: https://github.com/asadbekqulboyev/emotion-dataset-studio
 
 Hozirgi bosqich — xursand, jahldor, neytral va xafa emotsiyalari uchun dataset yig‘ish hamda tasniflash UI’ini yaxshilash. Sardorbek dataset va label sifatiga, Sanjarbek `models/` qismiga, Ruxshona va Dinara UI/UX hamda web interfeysga mas’ul. Asadbek PM sifatida vazifalarni muvofiqlashtiradi va PR’larni ko‘rib chiqadi.
